@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f3eee3;
+  --color-dark: #111111;
+  --color-flame: #d9541e;
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, #f3eee3 0%, #111111 50%, #d9531e 100%);
+    background-attachment: fixed;
+    background-size: cover;
+    color: #ffffff;
+    min-height: 100vh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, label {
+    font-family: var(--font-sans);
+    cursor: default;
+    user-select: none;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Global Cursor Pointer for All Interactive Elements */
+  button, [role="button"], a, select, input[type="submit"], input[type="button"], input[type="checkbox"], input[type="radio"], .cursor-pointer {
+    cursor: pointer !important;
+  }
+
+  /* Browser Autofill Fix - Keeps dark background */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover, 
+  input:-webkit-autofill:focus, 
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #18181b inset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #ffffff !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(243, 238, 227, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(217, 84, 30, 0.5);
+  }
+}
+
+/* Custom Gradient Utility Classes */
+.bg-flame-gradient {
+  background: linear-gradient(135deg, #f3eee3 0%, #111111 50%, #d9541e 100%);
+}
+
+.bg-flame-gradient-reverse {
+  background: linear-gradient(135deg, #d9541e 0%, #111111 50%, #f3eee3 100%);
+}
+
+.text-flame-gradient {
+  background: linear-gradient(135deg, #d9541e 0%, #f3eee3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

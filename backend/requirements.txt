@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+boto3
+networkx
+sqlalchemy
+psycopg2-binary
+python-dotenv
+scikit-learn
+pydantic
+bcrypt
+pyjwt
